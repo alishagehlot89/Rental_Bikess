@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search Results - Rental Bikes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- IBM Watson Assistant Chatbot -->
+    <script>
+      window.watsonAssistantChatOptions = {
+        integrationID: "YOUR_INTEGRATION_ID", // Replace with your actual integration ID
+        region: "us-south", // Replace with your region
+        serviceInstanceID: "YOUR_SERVICE_INSTANCE_ID", // Replace with your service instance ID
+        onLoad: function(instance) {
+          window.watsonAssistantChatInstance = instance;
+          instance.render();
+        }
+      };
+      setTimeout(function() {
+        const t = document.createElement('script');
+        t.src = "https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+        document.head.appendChild(t);
+      }, 0);
+    </script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <h2>Rental <span>Bikes</span></h2>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="vehicles.html">List Your Vehicle</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Results Section -->
+    <section class="results-section">
+        <div class="container">
+            <h1>Available Vehicles</h1>
+            <div class="search-summary">
+                <p id="searchInfo">Loading search results...</p>
+            </div>
+
+            <div class="vehicles-grid" id="vehiclesGrid">
+                <!-- Vehicles will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal auth-modal" style="display: none;">
+        <div class="modal-content auth-modal-content">
+            <span class="close" onclick="closeBookingModal()">&times;</span>
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>Book Your Vehicle</h2>
+                    <p>Complete your booking details</p>
+                </div>
+                <form id="bookingForm" class="auth-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="bookName" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="bookContact" placeholder="Contact Number" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="bookEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-birthday-cake"></i>
+                        <input type="number" id="bookAge" placeholder="Age" required min="18">
+                    </div>
+                    <button type="button" onclick="proceedToPayment()" class="auth-btn primary-btn">Proceed to Payment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal auth-modal" style="display: none;">
+        <div class="modal-content auth-modal-content">
+            <span class="close" onclick="closePaymentModal()">&times;</span>
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>Payment Options</h2>
+                    <p>Choose your payment method</p>
+                </div>
+                <div class="payment-options">
+                    <button onclick="processPayment('UPI')" class="payment-btn">
+                        <i class="fas fa-mobile-alt"></i>
+                        UPI
+                    </button>
+                    <button onclick="processPayment('Card')" class="payment-btn">
+                        <i class="fas fa-credit-card"></i>
+                        Card
+                    </button>
+                    <button onclick="processPayment('Net Banking')" class="payment-btn">
+                        <i class="fas fa-university"></i>
+                        Net Banking
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Icon -->
+    <a href="https://wa.me/910000000000" target="_blank" class="whatsapp">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="whatsapp">
+    </a>
+
+    <!-- Chatbot Icon -->
+    <div id="chatbot-button" class="chatbot-button" onclick="openChatbot()">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <div id="localChatWindow" class="local-chat-window">
+        <div class="local-chat-header">
+            <span>Support Chat</span>
+            <button class="close-chat" onclick="closeLocalChat()">×</button>
+        </div>
+        <div class="local-chat-body" id="localChatBody">
+            <div class="local-chat-message bot">Hello! How can I assist you today?</div>
+        </div>
+        <div class="local-chat-footer">
+            <input type="text" id="localChatInput" placeholder="Type your message..." />
+            <button onclick="sendLocalChatMessage()">Send</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Load search results when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSearchResults();
+        });
+    </script>
+</body>
+</html>

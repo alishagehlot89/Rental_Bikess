@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vehicle List - Rental Bikes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- IBM Watson Assistant Chatbot -->
+    <script>
+      window.watsonAssistantChatOptions = {
+        integrationID: "YOUR_INTEGRATION_ID", // Replace with your actual integration ID
+        region: "us-south", // Replace with your region
+        serviceInstanceID: "YOUR_SERVICE_INSTANCE_ID", // Replace with your service instance ID
+        onLoad: function(instance) {
+          window.watsonAssistantChatInstance = instance;
+          instance.render();
+        }
+      };
+      setTimeout(function() {
+        const t = document.createElement('script');
+        t.src = "https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+        document.head.appendChild(t);
+      }, 0);
+    </script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <h2>Rental <span>Bikes</span></h2>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="vehicles.html">List Your Vehicle</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Vehicles Section -->
+    <section class="vehicles-section">
+        <div class="container">
+            <h1>Available Vehicles for Rent</h1>
+            <div class="vehicles-grid">
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>Bike</h3>
+                        <p class="price">₹800/day</p>
+                        <p class="description">Perfect for daily commuting and short trips</p>
+                    </div>
+                </div>
+
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>Scooter</h3>
+                        <p class="price">₹500/day</p>
+                        <p class="description">Fuel-efficient and easy to ride</p>
+                    </div>
+                </div>
+
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>Scooty</h3>
+                        <p class="price">₹500/day</p>
+                        <p class="description">Comfortable and reliable transportation</p>
+                    </div>
+                </div>
+
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>Electric Scooty</h3>
+                        <p class="price">₹700/day</p>
+                        <p class="description">Eco-friendly and cost-effective</p>
+                    </div>
+                </div>
+
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>Yamaha</h3>
+                        <p class="price">₹1000/day</p>
+                        <p class="description">Premium bike with excellent performance</p>
+                    </div>
+                </div>
+
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>Bullet</h3>
+                        <p class="price">₹1500/day</p>
+                        <p class="description">Classic motorcycle experience</p>
+                    </div>
+                </div>
+
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>KTM</h3>
+                        <p class="price">₹1200/day</p>
+                        <p class="description">High-performance adventure bike</p>
+                    </div>
+                </div>
+
+                <div class="vehicle-card special">
+                    <div class="vehicle-image">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>Car</h3>
+                        <p class="price">₹2500/day</p>
+                        <p class="description">Available only for travel to Indore and Omkareshwar, not for Ujjain</p>
+                        <p class="note">* Limited availability and advance booking required</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Icon -->
+    <a href="https://wa.me/910000000000" target="_blank" class="whatsapp">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="whatsapp">
+    </a>
+
+    <!-- Chatbot Icon -->
+    <div id="chatbot-button" class="chatbot-button" onclick="openChatbot()">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <div id="localChatWindow" class="local-chat-window">
+        <div class="local-chat-header">
+            <span>Support Chat</span>
+            <button class="close-chat" onclick="closeLocalChat()">×</button>
+        </div>
+        <div class="local-chat-body" id="localChatBody">
+            <div class="local-chat-message bot">Hello! How can I assist you today?</div>
+        </div>
+        <div class="local-chat-footer">
+            <input type="text" id="localChatInput" placeholder="Type your message..." />
+            <button onclick="sendLocalChatMessage()">Send</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
